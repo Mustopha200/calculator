@@ -59,7 +59,6 @@ body{
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .value{
@@ -71,7 +70,6 @@ body{
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .pad{

@@ -4,6 +4,10 @@
   const padEl = document.querySelector(".pad");
 
   const MAX_INPUT_LEN = 16;
+  const BASE_EXPR_FONT = 32;
+  const BASE_VALUE_FONT = 64;
+  const MIN_EXPR_FONT = 16;
+  const MIN_VALUE_FONT = 22;
 
   /** @type {"+"|"-"|"*"|"/"|null} */
   let pendingOp = null;
@@ -60,6 +64,18 @@
     const expr = buildExprText();
     exprEl.textContent = expr.length ? expr : "\u00A0";
     valueEl.textContent = forcedValue ?? input;
+    fitText(exprEl, BASE_EXPR_FONT, MIN_EXPR_FONT);
+    fitText(valueEl, BASE_VALUE_FONT, MIN_VALUE_FONT);
+  }
+
+  function fitText(el, basePx, minPx) {
+    el.style.fontSize = `${basePx}px`;
+    if (el.scrollWidth <= el.clientWidth) return;
+    let size = basePx;
+    while (size > minPx && el.scrollWidth > el.clientWidth) {
+      size -= 1;
+      el.style.fontSize = `${size}px`;
+    }
   }
 
   function buildExprText() {
@@ -265,6 +281,11 @@
         default: return;
       }
     }
+  });
+
+  window.addEventListener("resize", () => {
+    fitText(exprEl, BASE_EXPR_FONT, MIN_EXPR_FONT);
+    fitText(valueEl, BASE_VALUE_FONT, MIN_VALUE_FONT);
   });
 
   render();
