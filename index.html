@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="viewport">
+      <section class="app" aria-label="Calculator">
+        <div class="content">
+          <header class="display" aria-live="polite" aria-atomic="true">
+            <div id="expr" class="expr"> </div>
+            <div id="value" class="value">0</div>
+          </header>
+
+          <div class="pad" role="group" aria-label="Calculator keypad">
+            <div class="row">
+              <button class="btn" data-action="clear" aria-label="Clear">C</button>
+              <button class="btn icon" data-action="toggleSign" aria-label="Toggle sign">
+                <img alt="" src="./assets/icons/toggle-sign.svg" />
+              </button>
+              <button class="btn" data-action="percent" aria-label="Percent">%</button>
+              <button class="btn primary icon" data-op="/" aria-label="Divide">
+                <img alt="" src="./assets/icons/divide.svg" />
+              </button>
+            </div>
+
+            <div class="row">
+              <button class="btn" data-digit="7">7</button>
+              <button class="btn" data-digit="8">8</button>
+              <button class="btn" data-digit="9">9</button>
+              <button class="btn primary icon" data-op="*" aria-label="Multiply">
+                <img alt="" src="./assets/icons/multiply.svg" />
+              </button>
+            </div>
+
+            <div class="row">
+              <button class="btn" data-digit="4">4</button>
+              <button class="btn" data-digit="5">5</button>
+              <button class="btn" data-digit="6">6</button>
+              <button class="btn primary" data-op="-" aria-label="Subtract">-</button>
+            </div>
+
+            <div class="row">
+              <button class="btn" data-digit="1">1</button>
+              <button class="btn" data-digit="2">2</button>
+              <button class="btn" data-digit="3">3</button>
+              <button class="btn primary" data-op="+" aria-label="Add">+</button>
+            </div>
+
+            <div class="row">
+              <button class="btn" data-action="dot" aria-label="Decimal">.</button>
+              <button class="btn" data-digit="0">0</button>
+              <button class="btn icon" data-action="backspace" aria-label="Backspace">
+                <img alt="" src="./assets/icons/backspace.svg" />
+              </button>
+              <button class="btn primary" data-action="equals" aria-label="Equals">=</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+:root{
+  --bg: #0F1118;
+  --btn: #3A3F57;
+  --primary: #9FB2FF;
+  --text: #FFFFFF;
+  --muted: #8F94AB;
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b0d14;
+  display: grid;
+  place-items: center;
+}
+
+.viewport{
+  width: 440px;
+  height: 956px;
+  display: grid;
+  place-items: center;
+}
+
+.app{
+  width: 440px;
+  height: 956px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.content{
+  position: absolute;
+  left: 24px;
+  top: 260px;
+  width: 392px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.display{
+  width: 161px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.expr{
+  width: 100%;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2102272511em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value{
+  width: 100%;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.2102272511em;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pad{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.row{
+  width: 100%;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.btn{
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  border: none;
+  background: var(--btn);
+  color: var(--text);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.2102272034em;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn.primary{ background: var(--primary); }
+
+.btn.icon img{
+  width: 80px;
+  height: 80px;
+  display: block;
+}
+
+.btn:focus-visible{
+  outline: 2px solid rgba(255,255,255,0.75);
+  outline-offset: 4px;
+}
+
+.btn:active{
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px){
+  body{ place-items: start center; padding: 12px 0; }
+  .viewport{ transform: scale(0.9); transform-origin: top center; }
+}
+
